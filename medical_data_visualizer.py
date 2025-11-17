@@ -4,8 +4,8 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # 1
-df = None
-
+df = pd.read_csv('medical_examination.csv')
+print(df)
 # 2
 df['overweight'] = None
 
@@ -31,8 +31,8 @@ def draw_cat_plot():
 
 
     # 9
-    fig.savefig('catplot.png')
-    return fig
+    # fig.savefig('catplot.png')
+    # return fig
 
 
 # 10
@@ -49,12 +49,12 @@ def draw_heat_map():
 
 
     # 14
-    fig, ax = None
+    # fig, ax = None
 
     # 15
 
 
 
-    # 16
-    fig.savefig('heatmap.png')
-    return fig
+    # # 16
+    # fig.savefig('heatmap.png')
+    # return fig
