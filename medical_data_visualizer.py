@@ -4,6 +4,12 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 # 1
+import pandas as pd
+import seaborn as sns
+import matplotlib.pyplot as plt
+import numpy as np
+
+# 1
 df = pd.read_csv('medical_examination.csv')
 print(df)
 df.info()
@@ -12,7 +18,8 @@ df.info()
 height_metre = (df.height/100) ** 2
 df['BMI'] = df.weight / (df.height/100) ** 2
 df['Overweight'] = df['BMI'].apply(lambda x: 1 if x>25 else 0 if x<=25 else 2)
-
+df['gluc'] = df.gluc.apply(lambda x: 0 if x == 1 else 1 )
+df['cholesterol'] = df.cholesterol.apply(lambda x: 0 if x == 1 else 1 )
 # 3
 
 
@@ -32,26 +39,32 @@ def draw_cat_plot():
     
     fig.savefig('catplot.png')
 
+
+
+
 # 10
 def draw_heat_map():
-#     # 11
-    df_heat = None
+    # 11
+    df_heat = df[
+    (df['ap_lo'] <= df['ap_hi']) &
+    (df['weight']>= df['weight'].quantile(0.025))&(df['weight']<= df['weight'].quantile(0.975)) & 
+    (df['height']>= df['height'].quantile(0.025))&(df['height']<= df['height'].quantile(0.975)) 
+    ]
 
-#     # 12
-#     corr = None
+    # 12
+    corr = df_heat.corr()
 
-#     # 13
-#     mask = None
+    # 13
+    mask = np.triu(np.ones_like(corr, dtype=bool))
 
 
 
-#     # 14
-    # fig, ax = None
-
+    # 14
+    fig , ax = plt.subplots(figsize=(10,8))
     # 15
+    sns.heatmap(corr,annot=True,mask=mask,fmt='.1f',square=True ,cbar_kws={"shrink": 0.5})
 
 
-
-    # # 16
-    # fig.savefig('heatmap.png')
-    # return fig
+    # 16
+    fig.savefig('heatmap.png')
+    return fig
